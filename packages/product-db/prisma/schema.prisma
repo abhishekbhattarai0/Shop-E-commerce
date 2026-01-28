@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id               Int       @id @default(autoincrement())
+  name             String
+  price            Int
+  colors           String[]
+  sizes            String[]
+  description      String
+  shortDescription String
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  categorySlug     String?
+  Images           Json
+  category         Category? @relation(fields: [categorySlug], references: [slug])
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String
+  slug     String    @unique
+  products Product[]
+}
